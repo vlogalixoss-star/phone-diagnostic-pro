@@ -1,0 +1,185 @@
+<resources>
+    <string name="app_name">SpeedClean Pro</string>
+
+    <!-- Navigation & Screens -->
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_cleaner">Cleaner</string>
+    <string name="nav_security">Security</string>
+    <string name="nav_storage">Storage</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Device Overview</string>
+    <string name="dashboard_subtitle">Local storage, memory &amp; file health</string>
+    <string name="storage_used_label">Used</string>
+    <string name="storage_free_label">Available</string>
+    <string name="storage_total_label">Total</string>
+    <string name="ram_status_title">Memory (RAM)</string>
+    <string name="ram_available_format">%1$s available of %2$s</string>
+    <string name="ram_low_warning">Low memory warning active</string>
+    <string name="ram_healthy">Normal memory pressure</string>
+    <string name="last_cleanup_title">Last Cleanup</string>
+    <string name="last_cleanup_never">No cleanup recorded yet</string>
+    <string name="last_cleanup_summary">%1$s freed (%2$d items)</string>
+    <string name="last_scan_title">Last Security Scan</string>
+    <string name="last_scan_never">No security scan run yet</string>
+    <string name="last_scan_safe">%1$d files checked • No alerts</string>
+    <string name="last_scan_alerts">%1$d files checked • %2$d flagged</string>
+    <string name="btn_full_scan">Run Comprehensive Check</string>
+    <string name="btn_scanning">Analyzing device…</string>
+    <string name="quick_tools_title">Maintenance Tools</string>
+
+    <!-- Tool Cards -->
+    <string name="tool_junk_title">Junk Cleaner</string>
+    <string name="tool_junk_desc">App cache, temp &amp; duplicate files</string>
+    <string name="tool_video_title">Video Cleaner</string>
+    <string name="tool_video_desc">Temp video fragments &amp; large clips</string>
+    <string name="tool_booster_title">Performance Advisor</string>
+    <string name="tool_booster_desc">RAM stats &amp; optimization tips</string>
+    <string name="tool_security_title">Security Inspector</string>
+    <string name="tool_security_desc">Local APK &amp; file risk analysis</string>
+    <string name="tool_storage_title">Storage Analyzer</string>
+    <string name="tool_storage_desc">Breakdown by category &amp; size</string>
+    <string name="tool_files_title">File Manager</string>
+    <string name="tool_files_desc">Browse, search, sort &amp; manage</string>
+
+    <!-- SAF / Permissions -->
+    <string name="saf_authorize_title">Authorize Folder Access</string>
+    <string name="saf_authorize_desc">Android protects shared folders. Select a folder (such as Downloads) via the system picker to scan temp files, duplicates, or videos inside it.</string>
+    <string name="saf_pick_folder">Select Folder</string>
+    <string name="saf_pick_files">Select Files / APKs</string>
+    <string name="saf_pick_videos">Select Videos</string>
+    <string name="saf_authorized_folders">Authorized Folders (%1$d)</string>
+    <string name="saf_no_folders">Only app storage is currently accessible. Add a folder to scan Downloads or Media.</string>
+    <string name="saf_access_error">Could not access the selected folder. Please re-grant permission.</string>
+
+    <!-- Junk Cleaner -->
+    <string name="junk_title">Junk Cleaner</string>
+    <string name="junk_scan_btn">Scan Accessible Files</string>
+    <string name="junk_clean_btn">Clean Selected (%1$s)</string>
+    <string name="junk_cat_app_cache">App Cache</string>
+    <string name="junk_cat_temp">Temp &amp; Residual Files</string>
+    <string name="junk_cat_large_old">Large &amp; Old Files</string>
+    <string name="junk_cat_duplicates">Duplicate Files</string>
+    <string name="junk_empty_state">Tap Scan to check app cache and any authorized folders for removable files.</string>
+    <string name="junk_nothing_found">Everything looks clean in the accessible locations.</string>
+    <string name="junk_freed_banner">Freed %1$s across %2$d removed items.</string>
+    <string name="junk_personal_notice">Personal photos, videos, and documents are never deleted automatically. Review and confirm every selection.</string>
+
+    <!-- Video Cleaner -->
+    <string name="video_title">Video Cache &amp; Large Clips</string>
+    <string name="video_policy_notice">Due to Android security boundaries, apps cannot automatically clear private video caches of other apps. You can safely review and clean accessible temp fragments and large videos using the system folder picker.</string>
+    <string name="video_scan_btn">Scan Video Folders</string>
+    <string name="video_cat_temp">Video Temp &amp; Fragments</string>
+    <string name="video_cat_large">Large Video Files (&gt;25 MB)</string>
+    <string name="video_empty_state">Select a folder (like Movies or Downloads) or scan app storage to inspect large or temporary video files.</string>
+
+    <!-- Phone Booster / Performance Advisor -->
+    <string name="booster_title">Performance Advisor</string>
+    <string name="booster_honest_note">Realistic Android optimization: monitors actual RAM &amp; storage pressure, clears this app\'s internal memory caches, and guides you to system controls. Does not fake RAM multiplication or kill system processes.</string>
+    <string name="booster_ram_card">System Memory Status</string>
+    <string name="booster_app_heap">App Memory Footprint</string>
+    <string name="booster_storage_health">Storage Health</string>
+    <string name="booster_optimize_btn">Optimize App Buffers</string>
+    <string name="booster_optimized_msg">Cleared %1$s of internal app cache and trimmed memory buffers.</string>
+    <string name="booster_open_apps_settings">Open System App Settings</string>
+    <string name="booster_open_storage_settings">Open System Storage Settings</string>
+    <string name="booster_tips_title">Actionable Recommendations</string>
+    <string name="booster_tip_low_storage_title">Free up storage space</string>
+    <string name="booster_tip_low_storage_desc">Free space is below 15%. Android flash storage slows down when nearly full.</string>
+    <string name="booster_tip_high_ram_title">High memory usage detected</string>
+    <string name="booster_tip_high_ram_desc">Review heavy background apps in Android Settings -&gt; Apps or restart unused media apps.</string>
+    <string name="booster_tip_healthy_title">Device metrics look balanced</string>
+    <string name="booster_tip_healthy_desc">Keep at least 15% free storage and remove unused large downloads periodically.</string>
+    <string name="booster_tip_battery_title">Battery &amp; thermal hygiene</string>
+    <string name="booster_tip_battery_desc">Disable unrestricted background usage for rarely used apps inside Android App Info.</string>
+
+    <!-- Security Scanner -->
+    <string name="security_title">Security Inspector</string>
+    <string name="security_disclaimer">Local heuristic &amp; APK manifest inspection only. Files are never uploaded to external servers. Does not replace full cloud real-time antivirus protection.</string>
+    <string name="security_scan_folders">Scan Folders</string>
+    <string name="security_scan_apk">Inspect APK / Files</string>
+    <string name="security_status_safe">Safe by scan</string>
+    <string name="security_status_review">Needs review</string>
+    <string name="security_status_suspicious">Suspicious</string>
+    <string name="security_empty_state">Choose an APK or folder to inspect permissions, file signatures, and risky extensions.</string>
+    <string name="security_report_title">Scan Summary</string>
+    <string name="security_apk_package">Package: %1$s</string>
+    <string name="security_apk_version">Version: %1$s (SDK %2$d / %3$d)</string>
+    <string name="security_apk_permissions">Requested permissions (%1$d)</string>
+    <string name="security_reason_dangerous_ext">Executable or script file extension</string>
+    <string name="security_reason_double_ext">Double extension detected (disguised file name)</string>
+    <string name="security_reason_magic_mismatch">File binary signature does not match its extension</string>
+    <string name="security_reason_apk_untrusted">Uninstalled APK package — verify source before installing</string>
+    <string name="security_reason_apk_accessibility">Requests Accessibility Service + Overlay permissions</string>
+    <string name="security_reason_apk_sms_net">Requests SMS access alongside Internet permission</string>
+    <string name="security_reason_apk_installer">Requests permission to install other packages</string>
+    <string name="security_reason_apk_hidden_exec">Contains hidden or high-risk native/background permissions</string>
+    <string name="security_reason_apk_parse_fail">Could not parse APK manifest cleanly</string>
+    <string name="security_reason_none">No heuristic indicators detected</string>
+
+    <!-- Storage Analyzer -->
+    <string name="storage_title">Storage Analyzer</string>
+    <string name="storage_categories_title">Storage Breakdown</string>
+    <string name="storage_largest_title">Largest Accessible Files</string>
+    <string name="storage_cat_images">Images</string>
+    <string name="storage_cat_videos">Videos</string>
+    <string name="storage_cat_audio">Audio</string>
+    <string name="storage_cat_docs">Documents</string>
+    <string name="storage_cat_apks">APKs &amp; Archives</string>
+    <string name="storage_cat_cache">App Cache</string>
+    <string name="storage_cat_other">Other</string>
+    <string name="storage_rescan">Refresh Analysis</string>
+    <string name="storage_no_files">Authorize a folder to inspect categorized files and largest items.</string>
+
+    <!-- File Manager -->
+    <string name="files_title">File Manager</string>
+    <string name="files_search_hint">Search accessible files…</string>
+    <string name="files_sort_name">Sort: Name</string>
+    <string name="files_sort_size">Sort: Size</string>
+    <string name="files_sort_date">Sort: Date</string>
+    <string name="files_selected_count">%1$d selected</string>
+    <string name="files_root_app">App Workspace</string>
+    <string name="files_empty_folder">This folder is empty.</string>
+    <string name="files_open_error">No app available to open this file type.</string>
+
+    <!-- Settings & Privacy -->
+    <string name="settings_title">Settings &amp; Privacy</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_system">System Default</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_lang_fr">Français</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_ads_privacy">Ad Consent &amp; Privacy</string>
+    <string name="settings_ads_status_unconfigured">AdMob IDs not yet configured in build secrets.</string>
+    <string name="settings_ads_status_ready">AdMob SDK active. Manage consent preferences below.</string>
+    <string name="settings_ad_mode_personalized">Personalized Ads</string>
+    <string name="settings_ad_mode_non_personalized">Non-Personalized Ads</string>
+    <string name="settings_manage_consent">Open Consent Options</string>
+    <string name="settings_privacy_policy">Privacy Policy &amp; Data Safety</string>
+    <string name="settings_history_title">Recent Activity Log</string>
+    <string name="settings_clear_history">Clear Activity Log</string>
+    <string name="settings_revoke_folder">Remove Access</string>
+
+    <!-- Privacy Policy Screen -->
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_body">SpeedClean Pro processes all file analysis, cache cleanup, storage inspection, and APK checks locally on your device.\n\n1. Zero File Uploads: We never upload your files, photos, videos, documents, or installed package lists to external servers.\n\n2. Permissions &amp; Scoped Storage: SpeedClean Pro does not request broad storage permissions. You explicitly choose which folders or files to inspect using Android\'s official Storage Access Framework.\n\n3. Advertising &amp; Consent: When real AdMob IDs are configured, Google Mobile Ads may collect device advertising identifiers subject to your consent choice in Settings.\n\n4. Data Safety: Scan summaries are stored locally on your device and can be cleared anytime from Settings.</string>
+
+    <!-- Common Actions -->
+    <string name="action_delete">Delete</string>
+    <string name="action_open">Open</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm_delete_title">Confirm Deletion</string>
+    <string name="action_confirm_delete_msg">Permanently delete %1$d selected item(s) totaling %2$s? This cannot be undone.</string>
+    <string name="action_select_all">Select All</string>
+    <string name="action_clear_selection">Clear</string>
+    <string name="action_back">Back</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_details">Details</string>
+    <string name="deleted_result_msg">Removed %1$d item(s), freed %2$s.</string>
+</resources>
