@@ -113,6 +113,8 @@ class MainScannerViewModel(
             val ok = saf.takePersistablePermission(uri)
             if (ok) {
                 prefs.addTreeUri(uri.toString())
+                // Scan only after DataStore has committed the new SAF permission.
+                scanJunkNow()
                 analyzeStorageCategories()
             } else {
                 _uiState.update { it.copy(uiMessageEvent = "saf_access_error") }
@@ -157,12 +159,14 @@ class MainScannerViewModel(
                 historyDao.insert(
                     ScanHistoryEntity(
                         type = ScanRecordType.FULL_SCAN.name,
-                        itemsChecked = junk.size + secFindings.size,
+                        itemsChecked = junk.size + videos.size + secFindings.size,
                         itemsActed = 0,
                         bytesFreed = 0L,
                         flaggedCount = flagged
                     )
                 )
+            } catch (_: Exception) {
+                _uiState.update { it.copy(uiMessageEvent = "scan_error") }
             } finally {
                 _uiState.update { it.copy(isFullScanning = false) }
             }
@@ -170,16 +174,20 @@ class MainScannerViewModel(
     }
 
     fun scanJunk() {
+        viewModelScope.launch { scanJunkNow() }
+    }
+
+    private suspend fun scanJunkNow() {
         if (_uiState.value.isJunkScanning) return
-        viewModelScope.launch {
-            _uiState.update { it.copy(isJunkScanning = true, lastJunkOutcome = null) }
-            try {
-                val uris = prefs.persistedTreeUris.first()
-                val items = junkAnalyzer.scanJunkFiles(uris)
-                _uiState.update { it.copy(junkFiles = items) }
-            } finally {
-                _uiState.update { it.copy(isJunkScanning = false) }
-            }
+        _uiState.update { it.copy(isJunkScanning = true, lastJunkOutcome = null) }
+        try {
+            val uris = prefs.persistedTreeUris.first()
+            val items = junkAnalyzer.scanJunkFiles(uris)
+            _uiState.update { it.copy(junkFiles = items) }
+        } catch (_: Exception) {
+            _uiState.update { it.copy(uiMessageEvent = "scan_error") }
+        } finally {
+            _uiState.update { it.copy(isJunkScanning = false) }
         }
     }
 
@@ -252,6 +260,8 @@ class MainScannerViewModel(
                 val extraItems = extraPickedUris.mapNotNull { saf.getSingleDocumentMetadata(it) }
                 val videos = junkAnalyzer.scanVideoFiles(uris, extraItems)
                 _uiState.update { it.copy(videoFiles = videos) }
+            } catch (_: Exception) {
+                _uiState.update { it.copy(uiMessageEvent = "scan_error") }
             } finally {
                 _uiState.update { it.copy(isVideoScanning = false) }
             }
@@ -352,6 +362,8 @@ class MainScannerViewModel(
                     )
                 )
                 _uiState.update { it.copy(securityFindings = findings) }
+            } catch (_: Exception) {
+                _uiState.update { it.copy(uiMessageEvent = "scan_error") }
             } finally {
                 _uiState.update { it.copy(isSecurityScanning = false) }
             }
@@ -412,6 +424,8 @@ class MainScannerViewModel(
                         appCacheBytes = metrics.getAppCacheSizeBytes()
                     )
                 }
+            } catch (_: Exception) {
+                _uiState.update { it.copy(uiMessageEvent = "scan_error") }
             } finally {
                 _uiState.update { it.copy(isStorageAnalyzing = false) }
             }

@@ -46,13 +46,14 @@
 
     <!-- SAF / Permissions -->
     <string name="saf_authorize_title">منح صلاحية الوصول لمجلد</string>
-    <string name="saf_authorize_desc">يحمي نظام Android المجلدات المشتركة. اختر مجلدًا (مثل التنزيلات) عبر منتقي النظام الرسمي لتحليل الملفات المؤقتة أو المكررة أو الفيديو داخله.</string>
+    <string name="saf_authorize_desc">لأن Android يقيّد الوصول إلى الملفات، يفحص التطبيق ذاكرته المؤقتة أولاً. لفحص ملفاتك المشتركة اختر مجلدات مثل Download أو DCIM أو Pictures أو Movies أو Documents. يمكنك إضافة أكثر من مجلد، ولن نحذف ملفاتك دون اختيارك وتأكيدك.</string>
     <string name="saf_pick_folder">اختيار مجلد</string>
     <string name="saf_pick_files">اختيار ملفات / APK</string>
     <string name="saf_pick_videos">اختيار فيديوهات</string>
     <string name="saf_authorized_folders">المجلدات المصرح بها (%1$d)</string>
     <string name="saf_no_folders">الوصول حاليًا لمساحة التطبيق فقط. أضف مجلدًا لفحص التنزيلات أو الوسائط.</string>
     <string name="saf_access_error">تعذّر الوصول إلى المجلد المحدد. يرجى إعادة منح الصلاحية.</string>
+    <string name="scan_error">تعذر إكمال الفحص. تحقق من صلاحيات المجلد وحاول مرة أخرى.</string>
 
     <!-- Junk Cleaner -->
     <string name="junk_title">تنظيف الملفات غير الضرورية</string>
@@ -62,7 +63,7 @@
     <string name="junk_cat_temp">ملفات مؤقتة وبقايا</string>
     <string name="junk_cat_large_old">ملفات كبيرة وقديمة</string>
     <string name="junk_cat_duplicates">ملفات مكررة</string>
-    <string name="junk_empty_state">اضغط فحص لتحليل ذاكرة التطبيق المؤقتة والمجلدات المصرح بها.</string>
+    <string name="junk_empty_state">لم يُعثر على ملفات قابلة للتنظيف في النطاق المتاح. إذا لم تضف مجلدات بعد، اختر Download أو DCIM أو Movies ثم أعد الفحص. بدون إذن المجلدات لا يستطيع Android إتاحة بقية الملفات للتطبيق.</string>
     <string name="junk_nothing_found">المساحات المتاحة نظيفة ولا توجد مخلفات قابلة للحذف.</string>
     <string name="junk_freed_banner">تم تحرير %1$s فعليًا من %2$d عنصر.</string>
     <string name="junk_personal_notice">لا يتم حذف أي صور أو فيديوهات أو مستندات شخصية تلقائيًا. راجع الملفات وأكّد الحذف بنفسك.</string>

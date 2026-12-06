@@ -46,13 +46,14 @@
 
     <!-- SAF / Permissions -->
     <string name="saf_authorize_title">Authorize Folder Access</string>
-    <string name="saf_authorize_desc">Android protects shared folders. Select a folder (such as Downloads) via the system picker to scan temp files, duplicates, or videos inside it.</string>
+    <string name="saf_authorize_desc">Android restricts access to shared files, so the app scans its own cache first. To scan shared files, select folders such as Downloads, DCIM, Pictures, Movies, or Documents. You can add more than one folder. Nothing is deleted until you select it and confirm.</string>
     <string name="saf_pick_folder">Select Folder</string>
     <string name="saf_pick_files">Select Files / APKs</string>
     <string name="saf_pick_videos">Select Videos</string>
     <string name="saf_authorized_folders">Authorized Folders (%1$d)</string>
     <string name="saf_no_folders">Only app storage is currently accessible. Add a folder to scan Downloads or Media.</string>
     <string name="saf_access_error">Could not access the selected folder. Please re-grant permission.</string>
+    <string name="scan_error">The scan could not be completed. Check folder access and try again.</string>
 
     <!-- Junk Cleaner -->
     <string name="junk_title">Junk Cleaner</string>
@@ -62,7 +63,7 @@
     <string name="junk_cat_temp">Temp &amp; Residual Files</string>
     <string name="junk_cat_large_old">Large &amp; Old Files</string>
     <string name="junk_cat_duplicates">Duplicate Files</string>
-    <string name="junk_empty_state">Tap Scan to check app cache and any authorized folders for removable files.</string>
+    <string name="junk_empty_state">No cleanable files were found in the accessible locations. If you have not added folders yet, select Downloads, DCIM, or Movies and scan again. Android does not expose the rest of shared storage without your permission.</string>
     <string name="junk_nothing_found">Everything looks clean in the accessible locations.</string>
     <string name="junk_freed_banner">Freed %1$s across %2$d removed items.</string>
     <string name="junk_personal_notice">Personal photos, videos, and documents are never deleted automatically. Review and confirm every selection.</string>

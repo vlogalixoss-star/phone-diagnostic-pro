@@ -1,22 +1,37 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# SpeedClean Pro
 
-# Run and deploy your AI Studio app
+SpeedClean Pro is an Android storage inspection and maintenance app built with Kotlin and Jetpack Compose.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/72a07fe2-a7cd-4b7b-b4d4-97a4db3f3c5e
+- Scans the app's own cache and user-authorized shared folders.
+- Finds stale temporary files, exact duplicate files, and large/old files for manual review.
+- Lists large videos and stale video-cache fragments.
+- Requires the user to select files and confirm before deletion.
+- Analyzes storage categories and the largest accessible files.
+- Shows real system RAM and storage metrics.
+- Clears only SpeedClean Pro's own cache directories; it does not kill other apps or claim to increase physical RAM.
+- Includes local file inspection, APK/file heuristics, scan history, Arabic/French/English resources, and AdMob consent support.
 
-## Run Locally
+## Important Android storage limits
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+Android does not let ordinary apps silently scan or clean every other app's private data or cache. Shared folders must be granted through Android's system folder picker. For broader inspection, add folders such as **Download**, **DCIM**, **Pictures**, **Movies**, and **Documents** from the cleaner screen. The app stores those folder permissions so later scans can reuse them.
 
+Large or old personal files are suggestions only and are never preselected. Temporary files are listed only when their names use known incomplete-file suffixes and they are at least 24 hours old. Exact duplicate detection is bounded to keep scans responsive.
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+## Build with GitHub Actions
+
+1. Push the project to the `main` branch of your GitHub repository.
+2. Open **Actions** and select **Android Build**.
+3. Wait for unit tests and the debug build to finish.
+4. Download the `SpeedClean-Pro-APK` artifact from the successful run. GitHub downloads the artifact as a ZIP; extract it to get the APK.
+
+The workflow builds a **debug APK for testing**. A Play Store release requires a separately configured upload keystore and a signed release AAB.
+
+## Local build
+
+Open the project folder in Android Studio and let Gradle sync. The project uses Gradle 9.3.1 and Java 17.
+
+## Privacy
+
+Scanning and file analysis are performed on-device. The app does not upload scanned file contents to a server. See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and [DATA_SAFETY_GUIDE.md](DATA_SAFETY_GUIDE.md) for the app's privacy and data-safety documentation.

@@ -134,9 +134,15 @@ fun SpeedCleanApp(
     val adConsentMode by mainViewModel.adConsentMode.collectAsStateWithLifecycle()
 
     LaunchedEffect(uiState.uiMessageEvent) {
-        if (uiState.uiMessageEvent == "saf_access_error") {
-            snackbarHostState.showSnackbar(context.getString(R.string.saf_access_error))
-            mainViewModel.clearUiMessage()
+        when (uiState.uiMessageEvent) {
+            "saf_access_error" -> {
+                snackbarHostState.showSnackbar(context.getString(R.string.saf_access_error))
+                mainViewModel.clearUiMessage()
+            }
+            "scan_error" -> {
+                snackbarHostState.showSnackbar(context.getString(R.string.scan_error))
+                mainViewModel.clearUiMessage()
+            }
         }
     }
 

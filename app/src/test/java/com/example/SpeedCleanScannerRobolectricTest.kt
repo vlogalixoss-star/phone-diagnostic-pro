@@ -49,6 +49,26 @@ class SpeedCleanScannerRobolectricTest {
         assertFalse(tempCacheFile.exists())
     }
 
+
+    @Test
+    fun `booster clears only app cache and preserves persistent app files`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val metrics = DeviceMetricsProvider(context)
+        val cacheFile = File(context.cacheDir, "booster_cache.tmp").apply {
+            writeBytes(ByteArray(4096) { 0x33 })
+        }
+        val persistentFile = File(context.filesDir, "keep_user_data.txt").apply {
+            writeText("must remain")
+        }
+
+        val freed = metrics.clearAppInternalCaches()
+
+        assertTrue(freed >= 4096L)
+        assertFalse(cacheFile.exists())
+        assertTrue(persistentFile.exists())
+        persistentFile.delete()
+    }
+
     @Test
     fun `security analyzer flags double extension, dangerous script, and magic mismatch`() = runTest {
         val context = ApplicationProvider.getApplicationContext<Context>()

@@ -46,13 +46,14 @@
 
     <!-- SAF / Permissions -->
     <string name="saf_authorize_title">Autoriser un dossier</string>
-    <string name="saf_authorize_desc">Android protège les dossiers partagés. Sélectionnez un dossier (ex. Téléchargements) via le sélecteur système pour analyser les fichiers temporaires, doublons ou vidéos.</string>
+    <string name="saf_authorize_desc">Android limite l’accès aux fichiers partagés : l’application analyse d’abord son propre cache. Pour analyser vos fichiers, sélectionnez des dossiers comme Téléchargements, DCIM, Images, Vidéos ou Documents. Vous pouvez ajouter plusieurs dossiers. Aucun fichier n’est supprimé sans votre sélection et confirmation.</string>
     <string name="saf_pick_folder">Choisir un dossier</string>
     <string name="saf_pick_files">Choisir fichiers / APK</string>
     <string name="saf_pick_videos">Choisir des vidéos</string>
     <string name="saf_authorized_folders">Dossiers autorisés (%1$d)</string>
     <string name="saf_no_folders">Seul l\'espace de l\'app est accessible. Ajoutez un dossier pour analyser vos téléchargements.</string>
     <string name="saf_access_error">Impossible d\'accéder au dossier sélectionné. Veuillez réautoriser l\'accès.</string>
+    <string name="scan_error">L’analyse n’a pas abouti. Vérifiez l’accès au dossier et réessayez.</string>
 
     <!-- Junk Cleaner -->
     <string name="junk_title">Nettoyeur de fichiers</string>
@@ -62,7 +63,7 @@
     <string name="junk_cat_temp">Temporaires et résidus</string>
     <string name="junk_cat_large_old">Fichiers volumineux et anciens</string>
     <string name="junk_cat_duplicates">Doublons</string>
-    <string name="junk_empty_state">Appuyez sur Analyser pour vérifier le cache et les dossiers autorisés.</string>
+    <string name="junk_empty_state">Aucun fichier nettoyable trouvé dans les emplacements accessibles. Si aucun dossier n’a été ajouté, sélectionnez Téléchargements, DCIM ou Vidéos puis relancez l’analyse. Android exige votre autorisation pour accéder au stockage partagé.</string>
     <string name="junk_nothing_found">Tout semble propre dans les emplacements accessibles.</string>
     <string name="junk_freed_banner">%1$s libérés sur %2$d éléments supprimés.</string>
     <string name="junk_personal_notice">Vos photos, vidéos et documents personnels ne sont jamais supprimés automatiquement. Vérifiez chaque élément avant confirmation.</string>

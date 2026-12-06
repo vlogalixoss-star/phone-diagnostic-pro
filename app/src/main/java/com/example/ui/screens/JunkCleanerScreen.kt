@@ -82,8 +82,8 @@ fun JunkCleanerScreen(
         contract = ActivityResultContracts.OpenDocumentTree()
     ) { uri ->
         if (uri != null) {
+            // The ViewModel saves the persistable permission before starting the scan.
             onAuthorizeFolder(uri)
-            onScanJunk()
         }
     }
 

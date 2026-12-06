@@ -71,17 +71,13 @@ class SafStorageHelper(private val context: Context) {
     }
 
     suspend fun listLocalAppWorkspace(): List<ManagedFileItem> = withContext(Dispatchers.IO) {
-        val roots = listOfNotNull(
-            context.cacheDir,
-            context.filesDir,
-            context.externalCacheDir,
-            context.getExternalFilesDir(null)
-        ).distinct()
+        // Expose only app-specific external files to the file manager. Never expose
+        // internal filesDir here: it contains Room, DataStore and other persistent app state.
+        val roots = listOfNotNull(context.getExternalFilesDir(null)).distinct()
 
         val result = mutableListOf<ManagedFileItem>()
         roots.forEach { dir ->
             dir.listFiles()?.forEach { file ->
-                if (file.name == "safiaclean_local.db" || file.name.startsWith("safiaclean_local.db-")) return@forEach
                 result.add(file.toManagedItem())
             }
         }
@@ -96,11 +92,11 @@ class SafStorageHelper(private val context: Context) {
 
     suspend fun listSafChildren(treeUriString: String, parentDocumentId: String? = null): List<ManagedFileItem> =
         withContext(Dispatchers.IO) {
+            val items = mutableListOf<ManagedFileItem>()
             try {
                 val treeUri = Uri.parse(treeUriString)
                 val docId = parentDocumentId ?: DocumentsContract.getTreeDocumentId(treeUri)
                 val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, docId)
-                val items = mutableListOf<ManagedFileItem>()
                 val projection = arrayOf(
                     DocumentsContract.Document.COLUMN_DOCUMENT_ID,
                     DocumentsContract.Document.COLUMN_DISPLAY_NAME,
@@ -110,59 +106,77 @@ class SafStorageHelper(private val context: Context) {
                 )
 
                 context.contentResolver.query(childrenUri, projection, null, null, null)?.use { cursor ->
-                    val idIdx = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
-                    val nameIdx = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
-                    val mimeIdx = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_MIME_TYPE)
-                    val sizeIdx = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_SIZE)
-                    val modIdx = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_LAST_MODIFIED)
+                    // Some document providers omit optional columns. Do not fail the entire scan
+                    // just because SIZE or LAST_MODIFIED is unavailable.
+                    val idIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                    val nameIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
+                    val mimeIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
+                    val sizeIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_SIZE)
+                    val modIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_LAST_MODIFIED)
 
-                    while (cursor.moveToNext()) {
+                    if (idIdx >= 0) while (cursor.moveToNext()) {
                         val childDocId = cursor.getString(idIdx) ?: continue
-                        val name = cursor.getString(nameIdx) ?: "Unnamed"
-                        val mime = cursor.getString(mimeIdx) ?: "application/octet-stream"
-                        val size = if (!cursor.isNull(sizeIdx)) cursor.getLong(sizeIdx) else 0L
-                        val mod = if (!cursor.isNull(modIdx)) cursor.getLong(modIdx) else 0L
-                        val isDir = mime == DocumentsContract.Document.MIME_TYPE_DIR
+                        val name = if (nameIdx >= 0) cursor.getString(nameIdx) else null
+                        val mime = if (mimeIdx >= 0) cursor.getString(mimeIdx) else null
+                        val size = if (sizeIdx >= 0 && !cursor.isNull(sizeIdx)) {
+                            cursor.getLong(sizeIdx).coerceAtLeast(0L)
+                        } else 0L
+                        val mod = if (modIdx >= 0 && !cursor.isNull(modIdx)) {
+                            cursor.getLong(modIdx).coerceAtLeast(0L)
+                        } else 0L
+                        val safeName = name?.takeIf { it.isNotBlank() } ?: "Unnamed file"
+                        val safeMime = mime?.takeIf { it.isNotBlank() }
+                            ?: guessMimeFromName(safeName)
+                        val isDir = safeMime == DocumentsContract.Document.MIME_TYPE_DIR
                         val childUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, childDocId)
 
                         items.add(
                             ManagedFileItem(
                                 id = childDocId,
-                                name = name,
+                                name = safeName,
                                 uriString = childUri.toString(),
                                 filePath = null,
                                 isDirectory = isDir,
                                 sizeBytes = size,
                                 lastModified = mod,
-                                mimeType = mime,
+                                mimeType = safeMime,
                                 isLocalAppFile = false
                             )
                         )
                     }
                 }
-                items
             } catch (_: Exception) {
-                emptyList()
+                // Keep any items already read; providers differ in the metadata they expose.
             }
+            items
         }
 
     suspend fun walkSafTreeFiles(
         treeUriString: String,
-        maxItems: Int = 3000
+        maxItems: Int = 3000,
+        maxDirectories: Int = 1500
     ): List<ManagedFileItem> = withContext(Dispatchers.IO) {
         val collected = mutableListOf<ManagedFileItem>()
         try {
             val treeUri = Uri.parse(treeUriString)
             val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
             val queue = ArrayDeque<String>()
+            val visitedDirectories = HashSet<String>()
             queue.add(rootDocId)
 
-            while (queue.isNotEmpty() && collected.size < maxItems) {
+            while (queue.isNotEmpty() &&
+                collected.size < maxItems &&
+                visitedDirectories.size < maxDirectories
+            ) {
                 val currentDocId = queue.removeFirst()
+                if (!visitedDirectories.add(currentDocId)) continue
+
                 val children = listSafChildren(treeUriString, currentDocId)
                 for (child in children) {
                     if (child.isDirectory) {
-                        queue.add(child.id)
+                        if (visitedDirectories.size + queue.size < maxDirectories) {
+                            queue.add(child.id)
+                        }
                     } else {
                         collected.add(child)
                         if (collected.size >= maxItems) break
@@ -170,12 +184,15 @@ class SafStorageHelper(private val context: Context) {
                 }
             }
         } catch (_: Exception) {
-            // Gracefully return whatever was safely read
+            // Return whatever was safely read before a provider error.
         }
-        collected
+        collected.distinctBy { it.uriString }
     }
 
-    suspend fun walkLocalAppFiles(): List<ManagedFileItem> = withContext(Dispatchers.IO) {
+    suspend fun walkLocalAppFiles(
+        maxItems: Int = 5000,
+        maxDirectories: Int = 1000
+    ): List<ManagedFileItem> = withContext(Dispatchers.IO) {
         val collected = mutableListOf<ManagedFileItem>()
         val cacheRoots = listOfNotNull(
             context.cacheDir,
@@ -184,15 +201,22 @@ class SafStorageHelper(private val context: Context) {
         ).distinct()
 
         val queue = ArrayDeque<File>()
+        val visitedDirectories = HashSet<String>()
         cacheRoots.forEach { queue.add(it) }
 
-        while (queue.isNotEmpty()) {
+        while (queue.isNotEmpty() &&
+            collected.size < maxItems &&
+            visitedDirectories.size < maxDirectories
+        ) {
             val current = queue.removeFirst()
-            current.listFiles()?.forEach { file ->
+            if (!current.exists() || !visitedDirectories.add(current.absolutePath)) continue
+            val children = current.listFiles() ?: continue
+            for (file in children) {
                 if (file.isDirectory) {
-                    queue.add(file)
+                    if (visitedDirectories.size + queue.size < maxDirectories) queue.add(file)
                 } else {
                     collected.add(file.toManagedItem())
+                    if (collected.size >= maxItems) break
                 }
             }
         }
@@ -249,7 +273,12 @@ class SafStorageHelper(private val context: Context) {
                     if (file.exists()) file.deleteRecursively() else false
                 } else {
                     val uri = Uri.parse(uriString)
-                    DocumentsContract.deleteDocument(context.contentResolver, uri)
+                    val deletedByDocumentApi = runCatching {
+                        DocumentsContract.deleteDocument(context.contentResolver, uri)
+                    }.getOrDefault(false)
+                    deletedByDocumentApi || runCatching {
+                        context.contentResolver.delete(uri, null, null) > 0
+                    }.getOrDefault(false)
                 }
             } catch (_: Exception) {
                 false
