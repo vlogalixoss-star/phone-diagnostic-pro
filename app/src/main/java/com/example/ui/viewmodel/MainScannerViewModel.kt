@@ -113,9 +113,8 @@ class MainScannerViewModel(
             val ok = saf.takePersistablePermission(uri)
             if (ok) {
                 prefs.addTreeUri(uri.toString())
-                // Scan only after DataStore has committed the new SAF permission.
-                scanJunkNow()
-                analyzeStorageCategories()
+                // DataStore commits the SAF permission before the comprehensive scan reads it.
+                runComprehensiveScan()
             } else {
                 _uiState.update { it.copy(uiMessageEvent = "saf_access_error") }
             }

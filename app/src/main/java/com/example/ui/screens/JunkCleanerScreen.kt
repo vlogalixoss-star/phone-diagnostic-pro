@@ -134,7 +134,10 @@ fun JunkCleanerScreen(
 
                 item {
                     Button(
-                        onClick = onScanJunk,
+                        onClick = {
+                            if (authorizedFolders.isEmpty()) folderPicker.launch(null)
+                            else onScanJunk()
+                        },
                         enabled = !uiState.isJunkScanning && !uiState.isCleaning,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -152,7 +155,12 @@ fun JunkCleanerScreen(
                         } else {
                             Icon(Icons.Filled.CleaningServices, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(stringResource(R.string.junk_scan_btn))
+                            Text(
+                                stringResource(
+                                    if (authorizedFolders.isEmpty()) R.string.saf_pick_folder
+                                    else R.string.junk_scan_btn
+                                )
+                            )
                         }
                     }
                 }

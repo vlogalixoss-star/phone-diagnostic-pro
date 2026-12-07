@@ -236,6 +236,8 @@ fun SpeedCleanApp(
                                 lastSecurityScan = lastSecurityScan,
                                 adManager = adManager,
                                 adConsentMode = adConsentMode,
+                                hasAuthorizedFolders = authorizedFolders.isNotEmpty(),
+                                onAuthorizeFolder = { mainViewModel.authorizeSafFolder(it) },
                                 onRunFullScan = { mainViewModel.runComprehensiveScan() },
                                 onNavigate = { route ->
                                     if (TopLevelTabs.any { it.route == route }) {

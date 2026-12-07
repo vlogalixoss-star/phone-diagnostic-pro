@@ -80,8 +80,8 @@ fun VideoCleanerScreen(
         contract = ActivityResultContracts.OpenDocumentTree()
     ) { uri ->
         if (uri != null) {
+            // The ViewModel persists access and then runs a comprehensive scan.
             onAuthorizeFolder(uri)
-            onScanVideos(emptyList())
         }
     }
 
@@ -145,7 +145,10 @@ fun VideoCleanerScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Button(
-                            onClick = { onScanVideos(emptyList()) },
+                            onClick = {
+                                if (authorizedFolders.isEmpty()) folderPicker.launch(null)
+                                else onScanVideos(emptyList())
+                            },
                             enabled = !uiState.isVideoScanning && !uiState.isCleaning,
                             modifier = Modifier
                                 .weight(1f)
@@ -161,7 +164,12 @@ fun VideoCleanerScreen(
                             } else {
                                 Icon(Icons.Filled.VideoFile, contentDescription = null)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(stringResource(R.string.video_scan_btn))
+                                Text(
+                                    stringResource(
+                                        if (authorizedFolders.isEmpty()) R.string.saf_pick_folder
+                                        else R.string.video_scan_btn
+                                    )
+                                )
                             }
                         }
 

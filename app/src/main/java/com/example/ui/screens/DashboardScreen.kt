@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -75,10 +77,18 @@ fun DashboardScreen(
     lastSecurityScan: ScanHistoryEntity?,
     adManager: AdManager,
     adConsentMode: AdConsentMode,
+    hasAuthorizedFolders: Boolean,
+    onAuthorizeFolder: (android.net.Uri) -> Unit,
     onRunFullScan: () -> Unit,
     onNavigate: (SpeedCleanRoute) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val folderPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if (uri != null) onAuthorizeFolder(uri)
+    }
+
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter
@@ -190,7 +200,10 @@ fun DashboardScreen(
                             Spacer(modifier = Modifier.height(16.dp))
 
                             Button(
-                                onClick = onRunFullScan,
+                                onClick = {
+                                    if (hasAuthorizedFolders) onRunFullScan()
+                                    else folderPicker.launch(null)
+                                },
                                 enabled = !uiState.isFullScanning,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -209,8 +222,21 @@ fun DashboardScreen(
                                 } else {
                                     Icon(Icons.Filled.CleaningServices, contentDescription = null)
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text(stringResource(R.string.btn_full_scan))
+                                    Text(
+                                        stringResource(
+                                            if (hasAuthorizedFolders) R.string.btn_full_scan
+                                            else R.string.saf_pick_folder
+                                        )
+                                    )
                                 }
+                            }
+                            if (!hasAuthorizedFolders) {
+                                Text(
+                                    text = stringResource(R.string.saf_no_folders),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(top = 10.dp)
+                                )
                             }
                         }
                     }
