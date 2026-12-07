@@ -1,47 +1,23 @@
 workflows:
   android-release-aab:
-    name: SpeedClean Pro Android Release AAB
+    name: Phone Diagnostic Pro Android Release AAB
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
-      android_signing:
-        - wifi_hunter_release
+      java: 21
       vars:
-        PACKAGE_NAME: "com.aistudio.safiaclean.krmqvx"
-      java: 17
+        PACKAGE_NAME: "com.marocapps.phonediagnosticpro"
     scripts:
-      - name: Configure AdMob identifiers
-        script: |
-          cat > .env <<EOF
-          ADMOB_APP_ID=${ADMOB_APP_ID:-ca-app-pub-7916221971184770~5411500852}
-          ADMOB_BANNER_ID=${ADMOB_BANNER_ID:-ca-app-pub-7916221971184770/1612303757}
-          ADMOB_INTERSTITIAL_ID=${ADMOB_INTERSTITIAL_ID:-ca-app-pub-7916221971184770/2039232056}
-          EOF
-          export ADMOB_APP_ID="${ADMOB_APP_ID:-ca-app-pub-7916221971184770~5411500852}"
-      - name: Generate the missing Gradle Wrapper
+      - name: Generate Gradle Wrapper
         script: |
           gradle wrapper --gradle-version 9.3.1 --distribution-type bin
           chmod +x gradlew
-      - name: Run unit & Robolectric tests
+      - name: Run unit and Robolectric tests
         script: |
           ./gradlew :app:testDebugUnitTest
-      - name: Build signed Release AAB
+      - name: Build release AAB
         script: |
-          export KEYSTORE_PATH="${CM_KEYSTORE_PATH}"
-          export STORE_PASSWORD="${CM_KEYSTORE_PASSWORD}"
-          export KEY_PASSWORD="${CM_KEY_PASSWORD}"
-          export CM_KEY_ALIAS="${CM_KEY_ALIAS:-wifi_hunter_release}"
-          export ADMOB_APP_ID="${ADMOB_APP_ID:-ca-app-pub-7916221971184770~5411500852}"
-          export ADMOB_BANNER_ID="${ADMOB_BANNER_ID:-ca-app-pub-7916221971184770/1612303757}"
-          export ADMOB_INTERSTITIAL_ID="${ADMOB_INTERSTITIAL_ID:-ca-app-pub-7916221971184770/2039232056}"
           ./gradlew :app:bundleRelease
     artifacts:
       - app/build/outputs/**/*.aab
       - app/build/outputs/**/mapping.txt
-    publishing:
-      email:
-        recipients:
-          - abdelaliajerroud1@gmail.com
-        notify:
-          success: true
-          failure: true

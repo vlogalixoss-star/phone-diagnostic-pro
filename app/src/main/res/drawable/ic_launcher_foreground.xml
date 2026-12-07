@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/safia_icon_fg_1796088232849"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#67C9F2"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M37,15 L71,15 Q78,15 78,22 L78,86 Q78,93 71,93 L37,93 Q30,93 30,86 L30,22 Q30,15 37,15 Z" />
+    <path
+        android:fillColor="#67C9F2"
+        android:pathData="M48,31 L60,31 L60,43 L72,43 L72,55 L60,55 L60,67 L48,67 L48,55 L36,55 L36,43 L48,43 Z" />
+    <path android:fillColor="#91D9A5" android:pathData="M49,79 L59,79 L59,83 L49,83 Z" />
+</vector>

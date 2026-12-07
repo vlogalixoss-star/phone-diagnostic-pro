@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SpeedClean Pro</string>
+    <string name="app_name">Phone Diagnostic Pro</string>
 
     <!-- Navigation & Screens -->
     <string name="nav_dashboard">Accueil</string>
@@ -169,7 +169,7 @@
 
     <!-- Privacy Policy Screen -->
     <string name="privacy_title">Politique de confidentialité</string>
-    <string name="privacy_body">SpeedClean Pro effectue toutes les analyses de fichiers, nettoyages et vérifications APK localement sur votre appareil.\n\n1. Aucun envoi de fichiers : vos photos, vidéos et documents ne sont jamais envoyés vers des serveurs externes.\n\n2. Permissions minimales : nous utilisons le sélecteur officiel Storage Access Framework sans demander de permissions de stockage globales.\n\n3. Publicité : lorsque des identifiants AdMob réels sont configurés, Google Mobile Ads respecte vos préférences de consentement.\n\n4. Données locales : les journaux d\'analyse restent sur votre appareil et peuvent être effacés à tout moment.</string>
+    <string name="privacy_body">Phone Diagnostic Pro affiche localement les informations fournies par Android, comme l'état de la batterie, les capteurs, le modèle et la mémoire. Les fonctions de diagnostic actuelles n'envoient pas ces mesures à un serveur et ne créent aucun compte. Le test caméra ouvre l'application photo installée. Les informations dépendent du fabricant. Le pourcentage de charge ne mesure pas la santé de la batterie et le temps CPU concerne uniquement ce processus.</string>
 
     <!-- Common Actions -->
     <string name="action_delete">Supprimer</string>

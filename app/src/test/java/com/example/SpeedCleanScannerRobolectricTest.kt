@@ -82,7 +82,7 @@ class SpeedCleanScannerRobolectricTest {
             writeBytes(byteArrayOf(0x7F, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte(), 0x01))
         }
         val safeText = File(context.cacheDir, "readme.txt").apply {
-            writeText("Hello SpeedClean Pro")
+            writeText("Hello Phone Diagnostic Pro")
         }
 
         val items = listOf(disguised, elfMasqueradingAsJpg, safeText).map { f ->

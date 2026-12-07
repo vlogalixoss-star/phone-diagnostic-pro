@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "SpeedClean Pro"
+rootProject.name = "Phone Diagnostic Pro"
 
 include(":app")

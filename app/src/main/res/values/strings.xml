@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SpeedClean Pro</string>
+    <string name="app_name">Phone Diagnostic Pro</string>
 
     <!-- Navigation & Screens -->
     <string name="nav_dashboard">Home</string>
@@ -169,7 +169,7 @@
 
     <!-- Privacy Policy Screen -->
     <string name="privacy_title">Privacy Policy</string>
-    <string name="privacy_body">SpeedClean Pro processes all file analysis, cache cleanup, storage inspection, and APK checks locally on your device.\n\n1. Zero File Uploads: We never upload your files, photos, videos, documents, or installed package lists to external servers.\n\n2. Permissions &amp; Scoped Storage: SpeedClean Pro does not request broad storage permissions. You explicitly choose which folders or files to inspect using Android\'s official Storage Access Framework.\n\n3. Advertising &amp; Consent: When real AdMob IDs are configured, Google Mobile Ads may collect device advertising identifiers subject to your consent choice in Settings.\n\n4. Data Safety: Scan summaries are stored locally on your device and can be cleared anytime from Settings.</string>
+    <string name="privacy_body">Phone Diagnostic Pro reads device details exposed by Android, such as battery status, sensor availability, device model and memory values, and displays them locally. The current diagnostic features do not upload diagnostic readings or create accounts. Camera testing opens the device camera app; images and videos are handled by that app. Hardware details vary by manufacturer. Battery percentage is not a battery-health measurement, and app-process CPU time is not global CPU usage.</string>
 
     <!-- Common Actions -->
     <string name="action_delete">Delete</string>

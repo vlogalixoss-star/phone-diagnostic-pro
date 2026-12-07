@@ -15,25 +15,13 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.safiaclean.krmqvx"
+    applicationId = "com.marocapps.phonediagnosticpro"
     minSdk = 24
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    manifestPlaceholders["ADMOB_APP_ID"] =
-      System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-7916221971184770~5411500852"
-  }
-
-  signingConfigs {
-    create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = System.getenv("CM_KEY_ALIAS") ?: "wifi_hunter_release"
-      keyPassword = System.getenv("KEY_PASSWORD")
-    }
   }
 
   buildTypes {
@@ -41,7 +29,6 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("release")
     }
     debug {
       // Use Android's automatically generated debug signing key.
