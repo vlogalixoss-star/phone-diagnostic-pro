@@ -5,7 +5,6 @@ plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.google.devtools.ksp)
-  alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
   alias(libs.plugins.kotlin.serialization)
 }
@@ -22,6 +21,11 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    // Keep AdMob disabled until real identifiers are configured.
+    buildConfigField("String", "ADMOB_APP_ID", "\"\"")
+    buildConfigField("String", "ADMOB_BANNER_ID", "\"\"")
+    buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"\"")
   }
 
   buildTypes {
@@ -53,11 +57,6 @@ android {
   }
 }
 
-secrets {
-  propertiesFileName = ".env"
-  defaultPropertiesFileName = ".env.example"
-  ignoreList.add("FIREBASE_APPCHECK_DEBUG_TOKEN")
-}
 
 googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
 
