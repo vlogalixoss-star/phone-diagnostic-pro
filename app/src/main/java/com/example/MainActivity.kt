@@ -61,7 +61,11 @@ private fun DiagnosticApp(context: Context) {
     val arabic = remember { Locale.getDefault().language == "ar" }
     fun t(ar: String, en: String) = if (arabic) ar else en
     var page by remember { mutableStateOf(Page.HOME) }
-    val battery = remember { context.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED)) }
+    val battery = remember {
+        runCatching {
+            context.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        }.getOrNull()
+    }
     val batteryLevel = battery?.let {
         val level = it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
         val scale = it.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
@@ -70,8 +74,10 @@ private fun DiagnosticApp(context: Context) {
     val batteryTemp = battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1)?.takeIf { it >= 0 }?.div(10f)
     val batteryStatus = battery?.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
     val charging = batteryStatus == BatteryManager.BATTERY_STATUS_CHARGING || batteryStatus == BatteryManager.BATTERY_STATUS_FULL
-    val sensorManager = remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }
-    val sensors = remember { sensorManager.getSensorList(Sensor.TYPE_ALL) }
+    val sensorManager = remember { context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager }
+    val sensors = remember {
+        runCatching { sensorManager?.getSensorList(Sensor.TYPE_ALL).orEmpty() }.getOrDefault(emptyList())
+    }
     val tests = listOf(
         TestItem(t("الشاشة","Display"), Icons.Filled.Smartphone, Page.DISPLAY),
         TestItem(t("الإضاءة الخلفية","Backlight"), Icons.Filled.BrightnessHigh, Page.DISPLAY),
@@ -211,8 +217,10 @@ private fun DiagnosticApp(context: Context) {
                     }
                 }
                 Page.CPU -> {
-                    val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-                    val mem = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+                    val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+                    val mem = ActivityManager.MemoryInfo().also { info ->
+                        runCatching { am?.getMemoryInfo(info) }
+                    }
                     val runtime = Runtime.getRuntime()
                     Column(Modifier.fillMaxSize().padding(20.dp)) {
                         Text(t("المعالج ومعلومات الجهاز","CPU & device info"), fontSize = 24.sp, fontWeight = FontWeight.Bold)
@@ -231,8 +239,16 @@ private fun DiagnosticApp(context: Context) {
                 }
                 Page.CAMERA -> {
                     var torchOn by remember { mutableStateOf(false) }
-                    val cameraManager = remember { context.getSystemService(Context.CAMERA_SERVICE) as android.hardware.camera2.CameraManager }
-                    val torchId = remember { runCatching { cameraManager.cameraIdList.firstOrNull { id -> cameraManager.getCameraCharacteristics(id).get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE) == true } }.getOrNull() }
+                    val cameraManager = remember { context.getSystemService(Context.CAMERA_SERVICE) as? android.hardware.camera2.CameraManager }
+                    val torchId = remember(cameraManager) {
+                        runCatching {
+                            cameraManager?.let { manager ->
+                                manager.cameraIdList.firstOrNull { id ->
+                                    manager.getCameraCharacteristics(id).get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+                                }
+                            }
+                        }.getOrNull()
+                    }
                     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Text(t("اختبار الكاميرا والفلاش","Camera & flash"), fontSize = 24.sp, fontWeight = FontWeight.Bold)
                         Text(t("اختبر الفلاش فعلياً، وافتح تطبيق الكاميرا لاختبار العدسات يدوياً. لا يستطيع التطبيق قياس جودة الصورة أو التركيز تلقائياً.","Toggle the physical flash and open the camera app to inspect lenses manually. Image quality and focus are not certified automatically."), color = Muted)
@@ -241,7 +257,7 @@ private fun DiagnosticApp(context: Context) {
                                 if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
                                     (context as? ComponentActivity)?.let { ActivityCompat.requestPermissions(it, arrayOf(android.Manifest.permission.CAMERA), 700) }
                                 } else {
-                                    runCatching { cameraManager.setTorchMode(torchId, !torchOn); torchOn = !torchOn }
+                                    runCatching { cameraManager?.setTorchMode(torchId, !torchOn); torchOn = !torchOn }
                                 }
                             }
                         }, enabled = torchId != null, modifier = Modifier.fillMaxWidth()) {

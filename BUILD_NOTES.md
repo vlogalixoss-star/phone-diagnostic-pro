@@ -1,8 +1,8 @@
 # Phone Diagnostic Pro build notes
 
-- Product identity changed from SpeedClean Pro to Phone Diagnostic Pro.
+- This repository now contains the standalone Phone Diagnostic Pro hardware-diagnostics app.
+- Legacy SpeedClean cleaner, storage, scanner, database, preferences, and advertising modules have been removed from the app source set.
 - Application ID: `com.marocapps.phonediagnosticpro`.
-- The old AdMob app ID and old WiFi Hunter signing alias were removed from the release configuration.
-- Configure a new release signing key for this package before publishing to Google Play.
-- The repository ZIP does not include `gradle-wrapper.jar`; CI generates the wrapper before the Codemagic build.
-- Build/test validation must be completed in GitHub Actions or Codemagic. No local Gradle executable is assumed.
+- AdMob is not included or initialized in this diagnostic-only build.
+- CI uses Java 21 and Gradle 9.3.1; run `gradle testDebugUnitTest assembleDebug`.
+- The release package must be signed with a key owned by the developer before Play Store publication.
