@@ -10,7 +10,7 @@
     <string name="nav_settings">Paramètres</string>
 
     <!-- Dashboard -->
-    <string name="dashboard_title">État de l&apos;appareil</string>
+    <string name="dashboard_title">État de l’appareil</string>
     <string name="dashboard_subtitle">Stockage local, mémoire et intégrité</string>
     <string name="storage_used_label">Utilisé</string>
     <string name="storage_free_label">Disponible</string>
@@ -51,15 +51,15 @@
     <string name="saf_pick_files">Choisir fichiers / APK</string>
     <string name="saf_pick_videos">Choisir des vidéos</string>
     <string name="saf_authorized_folders">Dossiers autorisés (%1$d)</string>
-    <string name="saf_no_folders">Seul l&apos;espace de l&apos;app est accessible. Ajoutez un dossier pour analyser vos téléchargements.</string>
-    <string name="saf_access_error">Impossible d&apos;accéder au dossier sélectionné. Veuillez réautoriser l&apos;accès.</string>
+    <string name="saf_no_folders">Seul l’espace de l’app est accessible. Ajoutez un dossier pour analyser vos téléchargements.</string>
+    <string name="saf_access_error">Impossible d’accéder au dossier sélectionné. Veuillez réautoriser l’accès.</string>
     <string name="scan_error">L’analyse n’a pas abouti. Vérifiez l’accès au dossier et réessayez.</string>
 
     <!-- Junk Cleaner -->
     <string name="junk_title">Nettoyeur de fichiers</string>
     <string name="junk_scan_btn">Analyser les fichiers accessibles</string>
     <string name="junk_clean_btn">Nettoyer (%1$s)</string>
-    <string name="junk_cat_app_cache">Cache de l&apos;application</string>
+    <string name="junk_cat_app_cache">Cache de l’application</string>
     <string name="junk_cat_temp">Temporaires et résidus</string>
     <string name="junk_cat_large_old">Fichiers volumineux et anciens</string>
     <string name="junk_cat_duplicates">Doublons</string>
@@ -70,7 +70,7 @@
 
     <!-- Video Cleaner -->
     <string name="video_title">Cache et vidéos volumineuses</string>
-    <string name="video_policy_notice">En raison des restrictions Android, aucune app ne peut vider automatiquement le cache vidéo privé d&apos;autres apps. Vérifiez les fragments et grosses vidéos via le sélecteur officiel.</string>
+    <string name="video_policy_notice">En raison des restrictions Android, aucune app ne peut vider automatiquement le cache vidéo privé d’autres apps. Vérifiez les fragments et grosses vidéos via le sélecteur officiel.</string>
     <string name="video_scan_btn">Analyser les vidéos</string>
     <string name="video_cat_temp">Fragments vidéo temporaires</string>
     <string name="video_cat_large">Vidéos volumineuses (&gt;25 Mo)</string>
@@ -80,28 +80,28 @@
     <string name="booster_title">Conseiller de performance</string>
     <string name="booster_honest_note">Optimisation Android réaliste : surveille la RAM et le stockage réels, purge les tampons de cette application et ouvre les réglages système sans promesses trompeuses.</string>
     <string name="booster_ram_card">État de la mémoire (RAM)</string>
-    <string name="booster_app_heap">Mémoire de l&apos;application</string>
+    <string name="booster_app_heap">Mémoire de l’application</string>
     <string name="booster_storage_health">Santé du stockage</string>
     <string name="booster_optimize_btn">Optimiser les tampons</string>
     <string name="booster_optimized_msg">%1$s de cache interne nettoyés et tampons réduits.</string>
     <string name="booster_open_apps_settings">Paramètres des applications</string>
     <string name="booster_open_storage_settings">Paramètres du stockage</string>
     <string name="booster_tips_title">Recommandations pratiques</string>
-    <string name="booster_tip_low_storage_title">Libérer de l&apos;espace</string>
-    <string name="booster_tip_low_storage_desc">L&apos;espace libre est inférieur à 15 %. Un stockage saturé ralentit le système.</string>
+    <string name="booster_tip_low_storage_title">Libérer de l’espace</string>
+    <string name="booster_tip_low_storage_desc">L’espace libre est inférieur à 15 %. Un stockage saturé ralentit le système.</string>
     <string name="booster_tip_high_ram_title">Forte utilisation de la RAM</string>
     <string name="booster_tip_high_ram_desc">Vérifiez les applications actives en arrière-plan dans Paramètres -&gt; Applications.</string>
     <string name="booster_tip_healthy_title">Indicateurs équilibrés</string>
-    <string name="booster_tip_healthy_desc">Conservez au moins 15 % d&apos;espace libre et supprimez les anciens gros fichiers.</string>
+    <string name="booster_tip_healthy_desc">Conservez au moins 15 % d’espace libre et supprimez les anciens gros fichiers.</string>
     <string name="booster_tip_battery_title">Batterie et arrière-plan</string>
-    <string name="booster_tip_battery_desc">Limitez l&apos;activité en arrière-plan des applications peu utilisées depuis les réglages système.</string>
+    <string name="booster_tip_battery_desc">Limitez l’activité en arrière-plan des applications peu utilisées depuis les réglages système.</string>
 
     <!-- Security Scanner -->
     <string name="security_title">Inspecteur de sécurité</string>
-    <string name="security_disclaimer">Analyse heuristique locale et inspection de manifeste APK uniquement. Aucun fichier n&apos;est envoyé vers un serveur externe. Ne remplace pas un antivirus cloud temps réel.</string>
+    <string name="security_disclaimer">Analyse heuristique locale et inspection de manifeste APK uniquement. Aucun fichier n’est envoyé vers un serveur externe. Ne remplace pas un antivirus cloud temps réel.</string>
     <string name="security_scan_folders">Analyser les dossiers</string>
     <string name="security_scan_apk">Inspecter APK / Fichiers</string>
-    <string name="security_status_safe">Sûr selon l&apos;analyse</string>
+    <string name="security_status_safe">Sûr selon l’analyse</string>
     <string name="security_status_review">À vérifier</string>
     <string name="security_status_suspicious">Suspect</string>
     <string name="security_empty_state">Sélectionnez un APK ou un dossier pour analyser ses permissions et signatures.</string>
@@ -111,11 +111,11 @@
     <string name="security_apk_permissions">Permissions demandées (%1$d)</string>
     <string name="security_reason_dangerous_ext">Extension exécutable ou script inhabituelle</string>
     <string name="security_reason_double_ext">Double extension détectée (nom trompeur)</string>
-    <string name="security_reason_magic_mismatch">La signature binaire ne correspond pas à l&apos;extension</string>
+    <string name="security_reason_magic_mismatch">La signature binaire ne correspond pas à l’extension</string>
     <string name="security_reason_apk_untrusted">Paquet APK externe — vérifiez la source avant installation</string>
-    <string name="security_reason_apk_accessibility">Demande l&apos;accessibilité + superposition d&apos;écran</string>
-    <string name="security_reason_apk_sms_net">Demande l&apos;accès SMS avec la permission Internet</string>
-    <string name="security_reason_apk_installer">Demande l&apos;installation d&apos;autres paquets</string>
+    <string name="security_reason_apk_accessibility">Demande l’accessibilité + superposition d’écran</string>
+    <string name="security_reason_apk_sms_net">Demande l’accès SMS avec la permission Internet</string>
+    <string name="security_reason_apk_installer">Demande l’installation d’autres paquets</string>
     <string name="security_reason_apk_hidden_exec">Contient des permissions sensibles en arrière-plan</string>
     <string name="security_reason_apk_parse_fail">Impossible de lire correctement le manifeste APK</string>
     <string name="security_reason_none">Aucun indicateur suspect détecté</string>
@@ -131,7 +131,7 @@
     <string name="storage_cat_apks">APK &amp; Archives</string>
     <string name="storage_cat_cache">Cache app</string>
     <string name="storage_cat_other">Autres</string>
-    <string name="storage_rescan">Actualiser l&apos;analyse</string>
+    <string name="storage_rescan">Actualiser l’analyse</string>
     <string name="storage_no_files">Autorisez un dossier pour afficher les catégories et les plus gros fichiers.</string>
 
     <!-- File Manager -->
@@ -141,7 +141,7 @@
     <string name="files_sort_size">Tri : Taille</string>
     <string name="files_sort_date">Tri : Date</string>
     <string name="files_selected_count">%1$d sélectionné(s)</string>
-    <string name="files_root_app">Espace de l&apos;app</string>
+    <string name="files_root_app">Espace de l’app</string>
     <string name="files_empty_folder">Ce dossier est vide.</string>
     <string name="files_open_error">Aucune application disponible pour ouvrir ce fichier.</string>
 
@@ -164,12 +164,12 @@
     <string name="settings_manage_consent">Gérer le consentement</string>
     <string name="settings_privacy_policy">Politique de confidentialité</string>
     <string name="settings_history_title">Historique récent</string>
-    <string name="settings_clear_history">Effacer l&apos;historique</string>
-    <string name="settings_revoke_folder">Retirer l&apos;accès</string>
+    <string name="settings_clear_history">Effacer l’historique</string>
+    <string name="settings_revoke_folder">Retirer l’accès</string>
 
     <!-- Privacy Policy Screen -->
     <string name="privacy_title">Politique de confidentialité</string>
-    <string name="privacy_body">Phone Diagnostic Pro affiche localement les informations fournies par Android, comme l'état de la batterie, les capteurs, le modèle et la mémoire. Les fonctions de diagnostic actuelles n'envoient pas ces mesures à un serveur et ne créent aucun compte. Le test caméra ouvre l'application photo installée. Les informations dépendent du fabricant. Le pourcentage de charge ne mesure pas la santé de la batterie et le temps CPU concerne uniquement ce processus.</string>
+    <string name="privacy_body">Phone Diagnostic Pro affiche localement les informations fournies par Android, comme l’état de la batterie, les capteurs, le modèle et la mémoire. Les fonctions de diagnostic actuelles n’envoient pas ces mesures à un serveur et ne créent aucun compte. Le test caméra ouvre l’application photo installée. Les informations dépendent du fabricant. Le pourcentage de charge ne mesure pas la santé de la batterie et le temps CPU concerne uniquement ce processus.</string>
 
     <!-- Common Actions -->
     <string name="action_delete">Supprimer</string>
